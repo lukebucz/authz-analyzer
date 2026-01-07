@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuthZ Analyzer - Geospatial Event Clustering</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 AuthZ Analyzer</h1>
+            <p>Geospatial Authorization Event Analysis</p>
+        </header>
+
+        <div class="controls-panel">
+            <div class="control-group">
+                <label for="fileInput">Load Test Data:</label>
+                <input type="file" id="fileInput" accept=".json">
+                <button id="generateBtn">Generate Sample Data</button>
+            </div>
+
+            <div class="control-group">
+                <label for="epsilon">Epsilon (km): <span id="epsilonValue">0.5</span></label>
+                <input type="range" id="epsilon" min="0.1" max="5" step="0.1" value="0.5">
+            </div>
+
+            <div class="control-group">
+                <label for="minPoints">Min Cluster Size: <span id="minPointsValue">5</span></label>
+                <input type="range" id="minPoints" min="2" max="50" step="1" value="5">
+            </div>
+
+            <div class="control-group">
+                <label for="timeWindow">Time Window (hours): <span id="timeWindowValue">24</span></label>
+                <input type="range" id="timeWindow" min="1" max="168" step="1" value="24">
+            </div>
+
+            <button id="analyzeBtn" disabled>Run Analysis</button>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-card">
+                <div class="stat-label">Total Events</div>
+                <div class="stat-value" id="totalEvents">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Clusters Found</div>
+                <div class="stat-value" id="clustersFound">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Processing Time</div>
+                <div class="stat-value" id="processingTime">-</div>
+            </div>
+            <div class="stat-card high-risk">
+                <div class="stat-label">High Risk</div>
+                <div class="stat-value" id="highRisk">-</div>
+            </div>
+            <div class="stat-card medium-risk">
+                <div class="stat-label">Medium Risk</div>
+                <div class="stat-value" id="mediumRisk">-</div>
+            </div>
+            <div class="stat-card low-risk">
+                <div class="stat-label">Low Risk</div>
+                <div class="stat-value" id="lowRisk">-</div>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div id="map"></div>
+            <div id="clusterInfo" class="cluster-info hidden">
+                <button id="closeInfo">✕</button>
+                <h3>Cluster Details</h3>
+                <div id="clusterDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

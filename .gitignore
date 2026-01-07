@@ -1,0 +1,6 @@
+target/
+pkg/
+test_events_*.json
+.DS_Store
+**/*.rs.bk
+Cargo.lock
